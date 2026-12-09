@@ -1,37 +1,43 @@
-const aulas = {
-    1: { t: "Variáveis", c: "let nome = 'Bernardo';\nconsole.log('Olá, ' + nome);" },
-    2: { t: "Funções", c: "function soma(a,b){ return a+b; }\nconsole.log(soma(10,5));" },
-    3: { t: "Condicionais", c: "let nota = 8;\nif(nota >= 7) console.log('Aprovado!');" },
-    4: { t: "Matemática", c: "let conta = (10 + 5) * 2;\nconsole.log('Resultado: ' + conta);" },
-    5: { t: "Listas", c: "let itens = ['HTML', 'CSS', 'JS'];\nconsole.log(itens[2]);" },
-    6: { t: "Loops", c: "for(let i=1; i<=3; i++){\n console.log('Repetição: ' + i);\n}" },
-    7: { t: "Objetos", c: "let user = {nome: 'Bernardo', xp: 100};\nconsole.log(user.xp);" },
-    8: { t: "Eventos", c: "console.log('Simulando clique no botão...');" },
-    9: { t: "Arrow Functions", c: "const msg = () => 'JS é top';\nconsole.log(msg());" },
-    10: { t: "Strings", c: "let txt = 'bernardo';\nconsole.log(txt.toUpperCase());" }
+const aulasConteudo = {
+    1: {
+        titulo: "Praticando Variáveis",
+        codigo: "let curso = 'Aprenda java script de graça';\nconsole.log('Bem-vindo ao ' + curso);"
+    },
+    2: {
+        titulo: "Praticando Funções",
+        codigo: "function saudacao(nome) {\n  return 'Olá ' + nome;\n}\nconsole.log(saudacao('Bernardo'));"
+    },
+    3: {
+        titulo: "Praticando Lógica",
+        codigo: "let pontos = 80;\nif(pontos >= 50) {\n  console.log('Aprovado!');\n} else {\n  console.log('Reprovado');\n}"
+    }
 };
 
 function verAula(id) {
     const area = document.getElementById('tutorial-texto');
-    const aula = aulas[id];
+    const aula = aulasConteudo[id];
+
     area.innerHTML = `
-        <div class="card">
-            <h2>Aula: ${aula.t}</h2>
-            <textarea id="codigo-editor">${aula.c}</textarea>
-            <button onclick="executar()" class="btn-lesson" style="margin-top:10px; background:var(--accent); color:var(--text-dark);">RODAR CÓDIGO</button>
-            <div id="console-output">> Aguardando execução...</div>
-        </div>`;
+        <div style="background: #1e293b; padding: 20px; border-radius: 12px; border: 2px solid #f7df1e; margin-bottom: 30px;">
+            <h2 style="color: #f7df1e; font-family: 'Playwrite IE Sj', cursive;">${aula.titulo}</h2>
+            <textarea id="codigo-editor" style="width:100%; height:100px; background:#000; color:#4ade80; font-family:monospace; padding:10px; margin:10px 0;">${aula.codigo}</textarea>
+            <button onclick="executarCodigo()" class="btn-primary">▶ Executar</button>
+            <div id="console-output" style="background:#000; color:#fff; padding:10px; margin-top:10px; border-radius:5px; font-family:monospace;">> Aguardando...</div>
+        </div>
+    `;
     window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
-function executar() {
+function executarCodigo() {
     const cod = document.getElementById('codigo-editor').value;
     const out = document.getElementById('console-output');
     out.innerHTML = "";
     try {
-        const originalLog = console.log;
+        const log = console.log;
         console.log = (m) => { out.innerHTML += "> " + m + "<br>"; };
         eval(cod);
-        console.log = originalLog;
-    } catch(e) { out.innerHTML = "Erro: " + e.message; }
+        console.log = log;
+    } catch (e) {
+        out.innerHTML = "<span style='color:red;'>Erro: " + e.message + "</span>";
+    }
 }
